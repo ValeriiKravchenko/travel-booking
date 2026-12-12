@@ -16,8 +16,13 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<Hotel> getAll() {
-        return hotelRepository.findAll();
+    public List<Hotel> getAll(String city) {
+        if (city == null || city.isBlank()) {
+            return hotelRepository.findAll();
+        }
+        return hotelRepository.findAll().stream()
+            .filter(hotel -> city.equalsIgnoreCase(hotel.city()))
+            .toList();
     }
 
     public Optional<Hotel> getById(Long id) {

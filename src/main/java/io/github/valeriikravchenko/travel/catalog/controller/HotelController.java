@@ -3,10 +3,7 @@ package io.github.valeriikravchenko.travel.catalog.controller;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,8 +18,8 @@ public class HotelController {
     }
 
     @GetMapping
-    public List<Hotel> getAll() {
-        return hotelService.getAll();
+    public List<Hotel> getAll(@RequestParam(required = false) String city) {
+        return hotelService.getAll(city);
     }
 
     @GetMapping("/{id}")

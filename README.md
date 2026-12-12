@@ -22,7 +22,7 @@ The application starts on `http://localhost:8080`.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/hotels` | List all hotels |
+| GET | `/api/hotels` | List all hotels. Optional filter: `?city=` |
 | GET | `/api/hotels/{id}` | Get a hotel by id |
 
 ## Roadmap

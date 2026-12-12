@@ -18,10 +18,17 @@ Requirements: JDK 21+.
 
 The application starts on `http://localhost:8080`.
 
+## API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/hotels` | List all hotels |
+| GET | `/api/hotels/{id}` | Get a hotel by id |
+
 ## Roadmap
 
 - [x] Project setup
-- [ ] Hotel catalog REST API
+- [x] Hotel catalog REST API
 - [ ] PostgreSQL, Spring Data JPA, Flyway
 - [ ] Validation, error handling, OpenAPI
 - [ ] Tests (JUnit 5, Mockito, Testcontainers) and CI

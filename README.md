@@ -18,6 +18,13 @@ Requirements: JDK 21+.
 
 The application starts on `http://localhost:8080`.
 
+## API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/hotels` | List all hotels |
+| GET | `/api/hotels/{id}` | Get a hotel by id |
+
 ## Roadmap
 
 - [x] Project setup

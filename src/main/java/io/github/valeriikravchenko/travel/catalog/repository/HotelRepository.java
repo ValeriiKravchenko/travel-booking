@@ -7,17 +7,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Repository
 public class HotelRepository {
 
     private final Map<Long, Hotel> storage = new ConcurrentHashMap<>();
+    private final AtomicLong idSequence = new AtomicLong();
 
     public HotelRepository() {
-        save(new Hotel(1L, "Ocean Drive Suites", "Miami", 5));
-        save(new Hotel(2L, "Golden Gate Inn", "San Francisco", 4));
-        save(new Hotel(3L, "Biscayne Bay Hotel", "Miami", 3));
-        save(new Hotel(4L, "Lakeshore Lodge", "Chicago", 4));
+        save(new Hotel(null, "Ocean Drive Suites", "Miami", 5));
+        save(new Hotel(null, "Golden Gate Inn", "San Francisco", 4));
+        save(new Hotel(null, "Biscayne Bay Hotel", "Miami", 3));
+        save(new Hotel(null, "Lakeshore Lodge", "Chicago", 4));
     }
 
     public List<Hotel> findAll() {
@@ -29,7 +31,10 @@ public class HotelRepository {
     }
 
     public Hotel save(Hotel hotel) {
-        storage.put(hotel.id(), hotel);
-        return hotel;
+        Hotel toSave = hotel.id() == null
+            ? new Hotel(idSequence.incrementAndGet(), hotel.name(), hotel.city(), hotel.stars())
+            : hotel;
+        storage.put(toSave.id(), toSave);
+        return toSave;
     }
 }

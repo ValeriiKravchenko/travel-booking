@@ -24,6 +24,7 @@ The application starts on `http://localhost:8080`.
 |---|---|---|
 | GET | `/api/hotels` | List all hotels. Optional filter: `?city=` |
 | GET | `/api/hotels/{id}` | Get a hotel by id |
+| POST | `/api/hotels` | Create a hotel |
 
 ## Roadmap
 

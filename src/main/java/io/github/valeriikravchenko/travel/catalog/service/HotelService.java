@@ -1,5 +1,6 @@
 package io.github.valeriikravchenko.travel.catalog.service;
 
+import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
 import org.springframework.stereotype.Service;
@@ -27,5 +28,10 @@ public class HotelService {
 
     public Optional<Hotel> getById(Long id) {
         return hotelRepository.findById(id);
+    }
+
+    public Hotel create(CreateHotelRequest request) {
+        Hotel hotel = new Hotel(null, request.name(), request.city(), request.stars());
+        return hotelRepository.save(hotel);
     }
 }

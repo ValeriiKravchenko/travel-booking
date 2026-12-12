@@ -21,7 +21,7 @@ The application starts on `http://localhost:8080`.
 ## Roadmap
 
 - [x] Project setup
-- [ ] Hotel catalog REST API
+- [x] Hotel catalog REST API
 - [ ] PostgreSQL, Spring Data JPA, Flyway
 - [ ] Validation, error handling, OpenAPI
 - [ ] Tests (JUnit 5, Mockito, Testcontainers) and CI

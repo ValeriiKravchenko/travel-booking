@@ -17,12 +17,10 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<Hotel> getAll(String city) {
-        if (city == null || city.isBlank()) {
-            return hotelRepository.findAll();
-        }
+    public List<Hotel> getAll(String city, Integer minStars) {
         return hotelRepository.findAll().stream()
-            .filter(hotel -> city.equalsIgnoreCase(hotel.city()))
+            .filter(hotel -> city == null || city.isBlank() || city.equalsIgnoreCase(hotel.city()))
+            .filter(hotel -> minStars == null || hotel.stars() >= minStars)
             .toList();
     }
 

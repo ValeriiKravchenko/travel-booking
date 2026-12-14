@@ -5,27 +5,37 @@ Hotel booking service built with Spring Boot.
 ## Tech stack
 
 - Java 21
-- Spring Boot 4 (Spring Web MVC)
+- Spring Boot 4 (Spring Web MVC, Actuator)
+- PostgreSQL 18
+- Docker Compose
 - Maven
 
 ## Getting started
 
-Requirements: JDK 21+.
+Requirements: JDK 21+, Docker.
+
+Start the database:
+
+```bash
+docker compose up -d
+```
+
+Run the application:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
 The application starts on `http://localhost:8080`.
+Health check: `http://localhost:8080/actuator/health`.
 
 ## API
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/hotels` | List all hotels. Optional filters: `?city=`, `?minStars=` |
-| GET | `/api/hotels/{id}` | Get a hotel by id |
-| POST | `/api/hotels` | Create a hotel |
-
+| Method | Endpoint           | Description                                               |
+|--------|--------------------|-----------------------------------------------------------|
+| GET    | `/api/hotels`      | List all hotels. Optional filters: `?city=`, `?minStars=` |
+| GET    | `/api/hotels/{id}` | Get a hotel by id                                         |
+| POST   | `/api/hotels`      | Create a hotel                                            |
 
 ## Roadmap
 

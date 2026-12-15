@@ -27,7 +27,9 @@ Run the application:
 ```
 
 The application starts on `http://localhost:8080`.
-Health check: `http://localhost:8080/actuator/health`.
+
+- Health check: `http://localhost:8080/actuator/health`
+- Database UI (Adminer): `http://localhost:8081` — server `postgres`, user/password `travel`
 
 ## API
 

@@ -9,6 +9,7 @@ Hotel booking service built with Spring Boot.
 - PostgreSQL 18
 - Docker Compose
 - Maven
+- Flyway (database migrations)
 
 ## Getting started
 

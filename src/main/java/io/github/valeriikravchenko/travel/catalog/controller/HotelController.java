@@ -1,7 +1,7 @@
 package io.github.valeriikravchenko.travel.catalog.controller;
 
 import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
-import io.github.valeriikravchenko.travel.catalog.model.Hotel;
+import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,22 +26,22 @@ public class HotelController {
     }
 
     @GetMapping
-    public List<Hotel> getAll(
+    public List<HotelResponse> getAll(
         @RequestParam(required = false) String city,
         @RequestParam(required = false) Integer minStars) {
         return hotelService.getAll(city, minStars);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Hotel> getById(@PathVariable Long id) {
+    public ResponseEntity<HotelResponse> getById(@PathVariable Long id) {
         return hotelService.getById(id)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public ResponseEntity<Hotel> create(@RequestBody CreateHotelRequest request) {
-        Hotel created = hotelService.create(request);
+    public ResponseEntity<HotelResponse> create(@RequestBody CreateHotelRequest request) {
+        HotelResponse created = hotelService.create(request);
         return ResponseEntity
             .created(URI.create("/api/hotels/" + created.id()))
             .body(created);

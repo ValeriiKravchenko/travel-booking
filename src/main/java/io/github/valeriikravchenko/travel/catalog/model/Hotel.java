@@ -1,4 +1,71 @@
 package io.github.valeriikravchenko.travel.catalog.model;
 
-public record Hotel(Long id, String name, String city, int stars) {
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+@Entity
+@Table(name = "hotels")
+public class Hotel {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String name;
+
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(nullable = false, length = 2)
+    private String country;
+
+    @Column(length = 100)
+    private String region;
+
+    @Column(nullable = false, length = 100)
+    private String city;
+
+    @JdbcTypeCode(SqlTypes.SMALLINT)
+    @Column(nullable = false)
+    private int stars;
+
+    protected Hotel() {
+    }
+
+    public Hotel(String name, String country, String region, String city, int stars) {
+        this.name = name;
+        this.country = country;
+        this.region = region;
+        this.city = city;
+        this.stars = stars;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public int getStars() {
+        return stars;
+    }
 }

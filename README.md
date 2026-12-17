@@ -10,6 +10,7 @@ Hotel booking service built with Spring Boot.
 - Docker Compose
 - Maven
 - Flyway (database migrations)
+- Spring Data JPA (Hibernate)
 
 ## Getting started
 
@@ -44,7 +45,7 @@ The application starts on `http://localhost:8080`.
 
 - [x] Project setup
 - [x] Hotel catalog REST API
-- [ ] PostgreSQL, Spring Data JPA, Flyway
+- [x] PostgreSQL, Spring Data JPA, Flyway
 - [ ] Validation, error handling, OpenAPI
 - [ ] Tests (JUnit 5, Mockito, Testcontainers) and CI
 - [ ] Bookings with concurrency control

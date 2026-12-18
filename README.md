@@ -40,6 +40,7 @@ The application starts on `http://localhost:8080`.
 | GET    | `/api/hotels`      | List all hotels. Optional filters: `?city=`, `?minStars=` |
 | GET    | `/api/hotels/{id}` | Get a hotel by id                                         |
 | POST   | `/api/hotels`      | Create a hotel                                            |
+| DELETE | `/api/hotels/{id}` | Delete a hotel                                            |
 
 ## Roadmap
 

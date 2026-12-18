@@ -41,4 +41,12 @@ public class HotelService {
         );
         return HotelResponse.from(hotelRepository.save(hotel));
     }
+
+    public boolean deleteById(Long id) {
+        if (!hotelRepository.existsById(id)) {
+            return false;
+        }
+        hotelRepository.deleteById(id);
+        return true;
+    }
 }

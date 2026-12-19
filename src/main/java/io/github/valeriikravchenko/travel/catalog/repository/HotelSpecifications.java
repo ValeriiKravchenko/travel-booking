@@ -20,4 +20,9 @@ public final class HotelSpecifications {
         return (root, query, cb) ->
             cb.greaterThanOrEqualTo(root.get("stars"), minStars);
     }
+
+    public static Specification<Hotel> inCountry(String country) {
+        return (root, query, cb) ->
+            cb.equal(root.get("country"), country.toUpperCase(Locale.ROOT));
+    }
 }

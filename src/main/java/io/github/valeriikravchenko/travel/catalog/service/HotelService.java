@@ -4,8 +4,11 @@ import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
+import io.github.valeriikravchenko.travel.catalog.repository.HotelSpecifications;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,10 +21,18 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<HotelResponse> getAll(String city, Integer minStars) {
-        return hotelRepository.findAll().stream()
-            .filter(hotel -> city == null || city.isBlank() || city.equalsIgnoreCase(hotel.getCity()))
-            .filter(hotel -> minStars == null || hotel.getStars() >= minStars)
+    public List<HotelResponse> getAll(String city, String country, Integer minStars) {
+        List<Specification<Hotel>> filters = new ArrayList<>();
+        if (city != null && !city.isBlank()) {
+            filters.add(HotelSpecifications.inCity(city));
+        }
+        if (country != null && !country.isBlank()) {
+            filters.add(HotelSpecifications.inCountry(country));
+        }
+        if (minStars != null) {
+            filters.add(HotelSpecifications.withMinStars(minStars));
+        }
+        return hotelRepository.findAll(Specification.allOf(filters)).stream()
             .map(HotelResponse::from)
             .toList();
     }

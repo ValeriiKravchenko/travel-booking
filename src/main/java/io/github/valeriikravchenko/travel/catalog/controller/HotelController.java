@@ -29,8 +29,9 @@ public class HotelController {
     @GetMapping
     public List<HotelResponse> getAll(
         @RequestParam(required = false) String city,
+        @RequestParam(required = false) String country,
         @RequestParam(required = false) Integer minStars) {
-        return hotelService.getAll(city, minStars);
+        return hotelService.getAll(city, country, minStars);
     }
 
     @GetMapping("/{id}")

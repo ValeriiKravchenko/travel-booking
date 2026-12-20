@@ -21,13 +21,16 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<HotelResponse> getAll(String city, String country, Integer minStars) {
+    public List<HotelResponse> getAll(String city, String country, String region, Integer minStars) {
         List<Specification<Hotel>> filters = new ArrayList<>();
         if (city != null && !city.isBlank()) {
             filters.add(HotelSpecifications.inCity(city));
         }
         if (country != null && !country.isBlank()) {
             filters.add(HotelSpecifications.inCountry(country));
+        }
+        if (region != null && !region.isBlank()) {
+            filters.add(HotelSpecifications.inRegion(region));
         }
         if (minStars != null) {
             filters.add(HotelSpecifications.withMinStars(minStars));

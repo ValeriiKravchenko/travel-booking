@@ -25,4 +25,10 @@ public final class HotelSpecifications {
         return (root, query, cb) ->
             cb.equal(root.get("country"), country.toUpperCase(Locale.ROOT));
     }
+
+    public static Specification<Hotel> inRegion(String region) {
+        return (root, query, cb) ->
+            cb.equal(cb.lower(root.get("region")),
+                region.toLowerCase(Locale.ROOT));
+    }
 }

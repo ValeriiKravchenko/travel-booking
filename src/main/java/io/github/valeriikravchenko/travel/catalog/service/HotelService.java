@@ -1,6 +1,7 @@
 package io.github.valeriikravchenko.travel.catalog.service;
 
 import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
+import io.github.valeriikravchenko.travel.catalog.dto.HotelFilter;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
@@ -8,7 +9,6 @@ import io.github.valeriikravchenko.travel.catalog.repository.HotelSpecifications
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,21 +21,14 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<HotelResponse> getAll(String city, String country, String region, Integer minStars) {
-        List<Specification<Hotel>> filters = new ArrayList<>();
-        if (city != null && !city.isBlank()) {
-            filters.add(HotelSpecifications.inCity(city));
-        }
-        if (country != null && !country.isBlank()) {
-            filters.add(HotelSpecifications.inCountry(country));
-        }
-        if (region != null && !region.isBlank()) {
-            filters.add(HotelSpecifications.inRegion(region));
-        }
-        if (minStars != null) {
-            filters.add(HotelSpecifications.withMinStars(minStars));
-        }
-        return hotelRepository.findAll(Specification.allOf(filters)).stream()
+    public List<HotelResponse> getAll(HotelFilter filter) {
+        Specification<Hotel> spec = Specification.allOf(
+            HotelSpecifications.inCity(filter.city()),
+            HotelSpecifications.inCountry(filter.country()),
+            HotelSpecifications.inRegion(filter.region()),
+            HotelSpecifications.withMinStars(filter.minStars())
+        );
+        return hotelRepository.findAll(spec).stream()
             .map(HotelResponse::from)
             .toList();
     }

@@ -4,6 +4,11 @@ import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelFilter;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.PagedModel;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.net.URI;
 import java.util.List;
@@ -20,6 +26,8 @@ import java.util.List;
 @RequestMapping("/api/hotels")
 public class HotelController {
 
+    private static final List<String> SORTABLE_FIELDS = List.of("name", "city", "stars");
+
     private final HotelService hotelService;
 
     public HotelController(HotelService hotelService) {
@@ -27,8 +35,22 @@ public class HotelController {
     }
 
     @GetMapping
-    public List<HotelResponse> getAll(HotelFilter filter) {
-        return hotelService.getAll(filter);
+    public PagedModel<HotelResponse> getAll(
+        HotelFilter filter,
+        @PageableDefault(size = 20, sort = "name") Pageable pageable) {
+        validateSort(pageable.getSort());
+        return new PagedModel<>(hotelService.getAll(filter, pageable));
+    }
+
+    private static void validateSort(Sort sort) {
+        for (Sort.Order order : sort) {
+            if (!SORTABLE_FIELDS.contains(order.getProperty())) {
+                throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Sorting by '" + order.getProperty() + "' is not supported. Allowed fields: " + SORTABLE_FIELDS
+                );
+            }
+        }
     }
 
     @GetMapping("/{id}")

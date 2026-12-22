@@ -35,12 +35,35 @@ The application starts on `http://localhost:8080`.
 
 ## API
 
-| Method | Endpoint           | Description                                                                        |
-|--------|--------------------|------------------------------------------------------------------------------------|
-| GET    | `/api/hotels`      | List all hotels. Optional filters: `?city=`, `?country=`, `?region=`, `?minStars=` |
-| GET    | `/api/hotels/{id}` | Get a hotel by id                                                                  |
-| POST   | `/api/hotels`      | Create a hotel                                                                     |
-| DELETE | `/api/hotels/{id}` | Delete a hotel                                                                     |
+| Method | Endpoint           | Description                                                                                                                                               |
+|--------|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| GET    | `/api/hotels`      | List hotels (paginated). Filters: `?city=`, `?country=`, `?region=`, `?minStars=`. Paging: `?page=`, `?size=` (max 100), `?sort=name\|city\|stars[,desc]` |
+| GET    | `/api/hotels/{id}` | Get a hotel by id                                                                                                                                         |
+| POST   | `/api/hotels`      | Create a hotel                                                                                                                                            |
+| DELETE | `/api/hotels/{id}` | Delete a hotel                                                                                                                                            |
+
+List endpoints return a page:
+
+```json
+{
+    "content": [
+        {
+            "id": 1,
+            "name": "Ocean Drive Suites",
+            "country": "US",
+            "region": "Florida",
+            "city": "Miami",
+            "stars": 5
+        }
+    ],
+    "page": {
+        "size": 20,
+        "number": 0,
+        "totalElements": 16,
+        "totalPages": 1
+    }
+}
+```
 
 ## Roadmap
 

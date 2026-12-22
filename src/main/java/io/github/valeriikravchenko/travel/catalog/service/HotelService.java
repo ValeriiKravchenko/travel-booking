@@ -6,10 +6,13 @@ import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelSpecifications;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -21,16 +24,19 @@ public class HotelService {
         this.hotelRepository = hotelRepository;
     }
 
-    public List<HotelResponse> getAll(HotelFilter filter) {
+    public Page<HotelResponse> getAll(HotelFilter filter, Pageable pageable) {
         Specification<Hotel> spec = Specification.allOf(
             HotelSpecifications.inCity(filter.city()),
             HotelSpecifications.inCountry(filter.country()),
             HotelSpecifications.inRegion(filter.region()),
             HotelSpecifications.withMinStars(filter.minStars())
         );
-        return hotelRepository.findAll(spec).stream()
-            .map(HotelResponse::from)
-            .toList();
+        return hotelRepository.findAll(spec, withTieBreaker(pageable)).map(HotelResponse::from);
+    }
+
+    private static Pageable withTieBreaker(Pageable pageable) {
+        Sort sort = pageable.getSort().and(Sort.by("id"));
+        return PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), sort);
     }
 
     public Optional<HotelResponse> getById(Long id) {

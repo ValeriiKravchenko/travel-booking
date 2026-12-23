@@ -77,3 +77,5 @@ List endpoints return a page:
 - [ ] Caching with Redis
 - [ ] Microservices with Kafka (Saga pattern)
 - [ ] Observability (Prometheus, Grafana)
+- [ ] Docker images and CD (GitHub Container Registry)
+- [ ] Kubernetes deployment (optional)

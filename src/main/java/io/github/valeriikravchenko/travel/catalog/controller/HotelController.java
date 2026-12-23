@@ -26,7 +26,7 @@ import java.util.List;
 @RequestMapping("/api/hotels")
 public class HotelController {
 
-    private static final List<String> SORTABLE_FIELDS = List.of("name", "city", "stars");
+    private static final List<String> SORTABLE_FIELDS = List.of("name", "city", "country", "stars");
 
     private final HotelService hotelService;
 

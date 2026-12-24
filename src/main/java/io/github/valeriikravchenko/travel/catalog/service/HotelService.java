@@ -12,10 +12,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Service
+@Transactional(readOnly = true)
 public class HotelService {
 
     private final HotelRepository hotelRepository;
@@ -44,6 +46,7 @@ public class HotelService {
             .map(HotelResponse::from);
     }
 
+    @Transactional
     public HotelResponse create(CreateHotelRequest request) {
         Hotel hotel = new Hotel(
             request.name(),
@@ -55,11 +58,13 @@ public class HotelService {
         return HotelResponse.from(hotelRepository.save(hotel));
     }
 
+    @Transactional
     public boolean deleteById(Long id) {
-        if (!hotelRepository.existsById(id)) {
+        Optional<Hotel> hotel = hotelRepository.findById(id);
+        if (hotel.isEmpty()) {
             return false;
         }
-        hotelRepository.deleteById(id);
+        hotelRepository.delete(hotel.orElseThrow());
         return true;
     }
 }

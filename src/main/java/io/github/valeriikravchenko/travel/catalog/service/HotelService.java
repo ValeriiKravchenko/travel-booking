@@ -66,13 +66,7 @@ public class HotelService {
             return Optional.empty();
         }
         Hotel hotel = found.orElseThrow();
-        hotel.update(
-            request.name(),
-            request.country(),
-            request.region(),
-            request.city(),
-            request.stars()
-        );
+        hotel.update(request.name(), request.country(), request.region(), request.city(), request.stars());
         return Optional.of(HotelResponse.from(hotel));
     }
 

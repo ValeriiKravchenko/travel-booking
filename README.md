@@ -40,8 +40,8 @@ The application starts on `http://localhost:8080`.
 | GET    | `/api/hotels`      | List hotels (paginated). Filters: `?city=`, `?country=`, `?region=`, `?minStars=`. Paging: `?page=`, `?size=` (max 100), `?sort=name\|city\|country\|stars[,desc]` |
 | GET    | `/api/hotels/{id}` | Get a hotel by id                                                                                                                                                  |
 | POST   | `/api/hotels`      | Create a hotel                                                                                                                                                     |
-| DELETE | `/api/hotels/{id}` | Delete a hotel                                                                                                                                                     |
 | PUT    | `/api/hotels/{id}` | Replace a hotel (all fields required)                                                                                                                              |
+| DELETE | `/api/hotels/{id}` | Delete a hotel                                                                                                                                                     |
 
 List endpoints return a page:
 

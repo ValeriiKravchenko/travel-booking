@@ -45,6 +45,14 @@ public class Hotel {
         this.stars = stars;
     }
 
+    public void update(String name, String country, String region, String city, int stars) {
+        this.name = name;
+        this.country = country;
+        this.region = region;
+        this.city = city;
+        this.stars = stars;
+    }
+
     public Long getId() {
         return id;
     }

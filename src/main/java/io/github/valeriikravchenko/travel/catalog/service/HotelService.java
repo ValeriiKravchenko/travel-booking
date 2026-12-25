@@ -3,6 +3,7 @@ package io.github.valeriikravchenko.travel.catalog.service;
 import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelFilter;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
+import io.github.valeriikravchenko.travel.catalog.dto.UpdateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelSpecifications;
@@ -56,6 +57,23 @@ public class HotelService {
             request.stars()
         );
         return HotelResponse.from(hotelRepository.save(hotel));
+    }
+
+    @Transactional
+    public Optional<HotelResponse> update(Long id, UpdateHotelRequest request) {
+        Optional<Hotel> found = hotelRepository.findById(id);
+        if (found.isEmpty()) {
+            return Optional.empty();
+        }
+        Hotel hotel = found.orElseThrow();
+        hotel.update(
+            request.name(),
+            request.country(),
+            request.region(),
+            request.city(),
+            request.stars()
+        );
+        return Optional.of(HotelResponse.from(hotel));
     }
 
     @Transactional

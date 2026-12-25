@@ -3,6 +3,7 @@ package io.github.valeriikravchenko.travel.catalog.controller;
 import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelFilter;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
+import io.github.valeriikravchenko.travel.catalog.dto.UpdateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -66,6 +68,13 @@ public class HotelController {
         return ResponseEntity
             .created(URI.create("/api/hotels/" + created.id()))
             .body(created);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<HotelResponse> update(@PathVariable Long id, @RequestBody UpdateHotelRequest request) {
+        return hotelService.update(id, request)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")

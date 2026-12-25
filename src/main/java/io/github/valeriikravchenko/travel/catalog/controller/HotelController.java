@@ -39,7 +39,8 @@ public class HotelController {
     @GetMapping
     public PagedModel<HotelResponse> getAll(
         HotelFilter filter,
-        @PageableDefault(size = 20, sort = "name") Pageable pageable) {
+        @PageableDefault(size = 20, sort = "name") Pageable pageable
+    ) {
         validateSort(pageable.getSort());
         return new PagedModel<>(hotelService.getAll(filter, pageable));
     }

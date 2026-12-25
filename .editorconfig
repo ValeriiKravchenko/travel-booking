@@ -17,6 +17,7 @@ trim_trailing_whitespace = false
 [*.java]
 ij_java_class_count_to_use_import_on_demand = 999
 ij_java_names_count_to_use_import_on_demand = 999
+max_line_length = 120
 
 [*.{yml,yaml}]
 ij_yaml_spaces_within_brackets = false

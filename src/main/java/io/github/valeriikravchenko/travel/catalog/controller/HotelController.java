@@ -3,6 +3,7 @@ package io.github.valeriikravchenko.travel.catalog.controller;
 import io.github.valeriikravchenko.travel.catalog.dto.CreateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelFilter;
 import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
+import io.github.valeriikravchenko.travel.catalog.dto.PatchHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.UpdateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
 import org.springframework.data.domain.Pageable;
@@ -13,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -74,6 +76,13 @@ public class HotelController {
     @PutMapping("/{id}")
     public ResponseEntity<HotelResponse> update(@PathVariable Long id, @RequestBody UpdateHotelRequest request) {
         return hotelService.update(id, request)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<HotelResponse> patch(@PathVariable Long id, @RequestBody PatchHotelRequest request) {
+        return hotelService.patch(id, request)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }

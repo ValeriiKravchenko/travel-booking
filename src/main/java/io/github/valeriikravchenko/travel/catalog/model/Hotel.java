@@ -9,6 +9,8 @@ import jakarta.persistence.Table;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.util.Objects;
+
 @Entity
 @Table(name = "hotels")
 public class Hotel {
@@ -51,6 +53,14 @@ public class Hotel {
         this.region = region;
         this.city = city;
         this.stars = stars;
+    }
+
+    public void patch(String name, String country, String region, String city, Integer stars) {
+        this.name = Objects.requireNonNullElse(name, this.name);
+        this.country = Objects.requireNonNullElse(country, this.country);
+        this.region = Objects.requireNonNullElse(region, this.region);
+        this.city = Objects.requireNonNullElse(city, this.city);
+        this.stars = Objects.requireNonNullElse(stars, this.stars);
     }
 
     public Long getId() {

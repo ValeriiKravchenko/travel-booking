@@ -41,6 +41,7 @@ The application starts on `http://localhost:8080`.
 | GET    | `/api/hotels/{id}` | Get a hotel by id                                                                                                                                                  |
 | POST   | `/api/hotels`      | Create a hotel                                                                                                                                                     |
 | PUT    | `/api/hotels/{id}` | Replace a hotel (all fields required)                                                                                                                              |
+| PATCH  | `/api/hotels/{id}` | Update selected hotel fields                                                                                                                                       |
 | DELETE | `/api/hotels/{id}` | Delete a hotel                                                                                                                                                     |
 
 List endpoints return a page:

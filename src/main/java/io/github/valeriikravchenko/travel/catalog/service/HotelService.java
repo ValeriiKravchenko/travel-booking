@@ -8,6 +8,8 @@ import io.github.valeriikravchenko.travel.catalog.dto.UpdateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelRepository;
 import io.github.valeriikravchenko.travel.catalog.repository.HotelSpecifications;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,6 +24,8 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class HotelService {
 
+    private static final Logger log = LoggerFactory.getLogger(HotelService.class);
+
     private final HotelRepository hotelRepository;
 
     public HotelService(HotelRepository hotelRepository) {
@@ -29,6 +33,7 @@ public class HotelService {
     }
 
     public Page<HotelResponse> getAll(HotelFilter filter, Pageable pageable) {
+        log.debug("Searching hotels: filter={}, pageable={}", filter, pageable);
         Specification<Hotel> spec = Specification.allOf(
             HotelSpecifications.inCity(filter.city()),
             HotelSpecifications.inCountry(filter.country()),
@@ -57,7 +62,9 @@ public class HotelService {
             request.city(),
             request.stars()
         );
-        return HotelResponse.from(hotelRepository.save(hotel));
+        Hotel saved = hotelRepository.save(hotel);
+        log.info("Hotel created: id={}", saved.getId());
+        return HotelResponse.from(saved);
     }
 
     @Transactional
@@ -68,6 +75,7 @@ public class HotelService {
         }
         Hotel hotel = found.orElseThrow();
         hotel.update(request.name(), request.country(), request.region(), request.city(), request.stars());
+        log.info("Hotel updated: id={}", id);
         return Optional.of(HotelResponse.from(hotel));
     }
 
@@ -79,6 +87,7 @@ public class HotelService {
         }
         Hotel hotel = found.orElseThrow();
         hotel.patch(request.name(), request.country(), request.region(), request.city(), request.stars());
+        log.info("Hotel patched: id={}", id);
         return Optional.of(HotelResponse.from(hotel));
     }
 
@@ -86,9 +95,11 @@ public class HotelService {
     public boolean deleteById(Long id) {
         Optional<Hotel> hotel = hotelRepository.findById(id);
         if (hotel.isEmpty()) {
+            log.debug("Hotel not found for deletion: id={}", id);
             return false;
         }
         hotelRepository.delete(hotel.orElseThrow());
+        log.info("Hotel deleted: id={}", id);
         return true;
     }
 }

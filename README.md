@@ -28,6 +28,12 @@ Run the application:
 ./mvnw spring-boot:run
 ```
 
+To see SQL queries and debug logs, run with the `dev` profile:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
 The application starts on `http://localhost:8080`.
 
 - Health check: `http://localhost:8080/actuator/health`

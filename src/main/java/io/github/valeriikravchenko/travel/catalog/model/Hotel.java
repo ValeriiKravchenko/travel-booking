@@ -2,6 +2,8 @@ package io.github.valeriikravchenko.travel.catalog.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -22,9 +24,10 @@ public class Hotel {
     @Column(nullable = false, length = 200)
     private String name;
 
+    @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.CHAR)
     @Column(nullable = false, length = 2)
-    private String country;
+    private Country country;
 
     @Column(length = 100)
     private String region;
@@ -39,7 +42,7 @@ public class Hotel {
     protected Hotel() {
     }
 
-    public Hotel(String name, String country, String region, String city, int stars) {
+    public Hotel(String name, Country country, String region, String city, int stars) {
         this.name = name;
         this.country = country;
         this.region = region;
@@ -47,7 +50,7 @@ public class Hotel {
         this.stars = stars;
     }
 
-    public void update(String name, String country, String region, String city, int stars) {
+    public void update(String name, Country country, String region, String city, int stars) {
         this.name = name;
         this.country = country;
         this.region = region;
@@ -55,7 +58,7 @@ public class Hotel {
         this.stars = stars;
     }
 
-    public void patch(String name, String country, String region, String city, Integer stars) {
+    public void patch(String name, Country country, String region, String city, Integer stars) {
         this.name = Objects.requireNonNullElse(name, this.name);
         this.country = Objects.requireNonNullElse(country, this.country);
         this.region = Objects.requireNonNullElse(region, this.region);
@@ -71,7 +74,7 @@ public class Hotel {
         return name;
     }
 
-    public String getCountry() {
+    public Country getCountry() {
         return country;
     }
 

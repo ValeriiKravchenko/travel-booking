@@ -1,5 +1,6 @@
 package io.github.valeriikravchenko.travel.catalog.repository;
 
+import io.github.valeriikravchenko.travel.catalog.model.Country;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
@@ -21,14 +22,11 @@ public final class HotelSpecifications {
         );
     }
 
-    public static Specification<Hotel> inCountry(String country) {
-        if (!StringUtils.hasText(country)) {
+    public static Specification<Hotel> inCountry(Country country) {
+        if (country == null) {
             return Specification.unrestricted();
         }
-        return (root, query, cb) -> cb.equal(
-            root.get("country"),
-            country.toUpperCase(Locale.ROOT)
-        );
+        return (root, query, cb) -> cb.equal(root.get("country"), country);
     }
 
     public static Specification<Hotel> inRegion(String region) {

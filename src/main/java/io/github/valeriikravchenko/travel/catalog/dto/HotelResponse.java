@@ -1,11 +1,12 @@
 package io.github.valeriikravchenko.travel.catalog.dto;
 
+import io.github.valeriikravchenko.travel.catalog.model.Country;
 import io.github.valeriikravchenko.travel.catalog.model.Hotel;
 
 public record HotelResponse(
     Long id,
     String name,
-    String country,
+    Country country,
     String region,
     String city,
     int stars

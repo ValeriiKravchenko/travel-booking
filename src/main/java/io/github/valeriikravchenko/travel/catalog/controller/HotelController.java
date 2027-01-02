@@ -6,6 +6,7 @@ import io.github.valeriikravchenko.travel.catalog.dto.HotelResponse;
 import io.github.valeriikravchenko.travel.catalog.dto.PatchHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.dto.UpdateHotelRequest;
 import io.github.valeriikravchenko.travel.catalog.service.HotelService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -40,7 +41,7 @@ public class HotelController {
 
     @GetMapping
     public PagedModel<HotelResponse> getAll(
-        HotelFilter filter,
+        @Valid HotelFilter filter,
         @PageableDefault(size = 20, sort = "name") Pageable pageable
     ) {
         validateSort(pageable.getSort());
@@ -66,7 +67,7 @@ public class HotelController {
     }
 
     @PostMapping
-    public ResponseEntity<HotelResponse> create(@RequestBody CreateHotelRequest request) {
+    public ResponseEntity<HotelResponse> create(@Valid @RequestBody CreateHotelRequest request) {
         HotelResponse created = hotelService.create(request);
         return ResponseEntity
             .created(URI.create("/api/hotels/" + created.id()))
@@ -74,14 +75,14 @@ public class HotelController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<HotelResponse> update(@PathVariable Long id, @RequestBody UpdateHotelRequest request) {
+    public ResponseEntity<HotelResponse> update(@PathVariable Long id, @Valid @RequestBody UpdateHotelRequest request) {
         return hotelService.update(id, request)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<HotelResponse> patch(@PathVariable Long id, @RequestBody PatchHotelRequest request) {
+    public ResponseEntity<HotelResponse> patch(@PathVariable Long id, @Valid @RequestBody PatchHotelRequest request) {
         return hotelService.patch(id, request)
             .map(ResponseEntity::ok)
             .orElse(ResponseEntity.notFound().build());
